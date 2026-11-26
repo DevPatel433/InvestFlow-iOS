@@ -1,0 +1,4 @@
+query SearchStocks($query: String!) { searchStocks(query: $query) { symbol name sector } }
+query Trending { trending { symbol name sector } }
+query Quotes($symbols: [String!]!) { quotes(symbols: $symbols) { symbol price previousClose timestamp } }
+query History($symbol: String!, $range: ChartRange!) { history(symbol: $symbol, range: $range) { timestamp price } }
