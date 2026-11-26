@@ -1,0 +1,12 @@
+enum ChartRange { DAY WEEK MONTH THREE_MONTHS YEAR }
+
+type StockInfo { symbol: String! name: String! sector: String! }
+type Quote { symbol: String! price: Float! previousClose: Float! timestamp: String! }
+type PricePoint { timestamp: String! price: Float! }
+
+type Query {
+  searchStocks(query: String!): [StockInfo!]!
+  trending: [StockInfo!]!
+  quotes(symbols: [String!]!): [Quote!]!
+  history(symbol: String!, range: ChartRange!): [PricePoint!]!
+}
