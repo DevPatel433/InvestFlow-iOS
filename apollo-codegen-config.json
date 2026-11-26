@@ -1,0 +1,14 @@
+{
+  "schemaNamespace": "InvestFlowAPI",
+  "input": {
+    "operationSearchPaths": ["InvestFlow/Core/Network/GraphQL/**/*.graphql"],
+    "schemaSearchPaths": ["backend/schema.graphqls"]
+  },
+  "output": {
+    "schemaTypes": {
+      "path": "./InvestFlow/Generated",
+      "moduleType": { "embeddedInTarget": { "name": "InvestFlow" } }
+    },
+    "operations": { "inSchemaModule": {} }
+  }
+}

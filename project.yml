@@ -1,0 +1,52 @@
+name: InvestFlow
+options:
+  bundleIdPrefix: com.investflow
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    # Add USE_APOLLO here AFTER running Apollo codegen (see README)
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited)"
+packages:
+  Factory:
+    url: https://github.com/hmlongco/Factory
+    from: 2.4.0
+  Apollo:
+    url: https://github.com/apollographql/apollo-ios
+    from: 1.15.0
+targets:
+  InvestFlow:
+    type: application
+    platform: iOS
+    sources: [InvestFlow]
+    dependencies:
+      - package: Factory
+      - package: Apollo
+        product: Apollo
+      - package: Apollo
+        product: ApolloAPI
+    info:
+      path: InvestFlow/Info.plist
+      properties:
+        CFBundleDisplayName: InvestFlow
+        UILaunchScreen: {}
+        NSFaceIDUsageDescription: Unlock InvestFlow with Face ID.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [investflow]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+  InvestFlowTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [InvestFlowTests]
+    dependencies:
+      - target: InvestFlow
+  InvestFlowUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [InvestFlowUITests]
+    dependencies:
+      - target: InvestFlow
